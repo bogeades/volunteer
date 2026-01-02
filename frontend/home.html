@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Hub | Home</title>
+    <link rel="stylesheet" href="css/home-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+   <nav class="navbar">
+    <div class="logo">Volunteer<span>Hub</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li id="profile-link" style="display: none;"><a href="profile.html">My Profile</a></li>
+        <li id="admin-link" style="display: none;"><a href="admin.html">Admin Panel</a></li>
+        
+        <li id="auth-section">
+            <a href="login.html" class="btn-login">Login</a>
+        </li>
+    </ul>
+</nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Make an Impact in Your Community</h1>
+            <p>The central platform for managing volunteer activities, event participation, and hour tracking.</p>
+            <div class="hero-btns">
+                <a href="register.html" class="btn-main">Get Started</a>
+                <a href="#features" class="btn-sub">View Events</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search by event title or location..." onkeyup="filterEvents()">
+            </div>
+        </div>
+    </section>
+
+
+    <div class="category-filters">
+    <button class="filter-btn active" onclick="filterByCategory('All')">All</button>
+    <button class="filter-btn" onclick="filterByCategory('Environment')">Environment</button>
+    <button class="filter-btn" onclick="filterByCategory('Education')">Education</button>
+    <button class="filter-btn" onclick="filterByCategory('Health')">Health</button>
+    <button class="filter-btn" onclick="filterByCategory('Community')">Community</button>
+</div>
+    <section id="features" class="features">
+        <div class="loading-msg">Loading upcoming events...</div>
+    </section>
+
+    <script src="js/home.js"></script>
+    <script>
+        // Quick check for Admin Link Visibility
+        const role = localStorage.getItem('role');
+        const token = localStorage.getItem('token');
+        if (token && role === 'Admin') {
+            document.getElementById('admin-link').style.display = 'block';
+        }
+        
+        // Update Login button to Logout if token exists
+        if (token) {
+            const authItem = document.getElementById('auth-item');
+            authItem.innerHTML = `<a href="#" onclick="logout()" class="btn-login" style="background:#ef4444">Logout</a>`;
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Hub | Admin Panel</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <h2>Admin<span>Hub</span></h2>
+            <ul>
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#">User Management</a></li>
+                <li><a href="#">Events Control</a></li>
+                <li><a href="#">Reports</a></li>
+                <li><a href="home.html">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Platform Overview</h1>
+                <div class="user-info">Welcome, Admin</div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Volunteers</h3>
+                    <p id="total-volunteers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Events</h3>
+                    <p id="total-events">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Approvals</h3>
+                    <p id="pending-tasks">0</p>
+                </div>
+            </div>
+
+            <section class="data-section">
+                <h2>Manage Users</h2>
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list-body">
+                        </tbody>
+                </table>
+            </section>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<section class="data-section">
+    <h2>Issue Recognition Certificates</h2>
+    <div class="certificate-controls">
+        <select id="cert-event-list">
+            <option value="">Select Event</option>
+        </select>
+        <select id="cert-user-list">
+            <option value="">Select Volunteer</option>
+        </select>
+        <button onclick="generateCertificate()" class="btn-primary" style="width: auto;">Download PDF Certificate</button>
+    </div>
+</section>
+
+
+ <section class="admin-card">
+    <div class="card-header">
+        <h2>Publish New Event</h2>
+        <p>Fill in the details to recruit volunteers for a new activity.</p>
+    </div>
+    <form id="eventForm" class="modern-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Event Title</label>
+                <input type="text" id="eventTitle" placeholder="e.g. City Park Cleanup" required>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="eventDate" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="eventLocation" placeholder="Full Address or Landmark" required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea id="eventDesc" rows="4" placeholder="Describe the volunteer tasks..."></textarea>
+        </div>
+
+    <div class="form-group">
+        <label>Category</label>
+         <select id="eventCategory" required>
+                <option value="General">General</option>
+                <option value="Environment">Environment</option>
+                <option value="Education">Education</option>
+                <option value="Health">Health</option>
+                <option value="Community">Community</option>
+    </select>
+</div>
+
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Max Volunteers</label>
+                <input type="number" id="eventMax" value="10" required>
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+                <button type="submit" id="publishBtn" class="btn-primary">Create Event</button>
+            </div>
+        </div>
+    </form>
+    <div id="eventMsg" class="status-msg"></div>
+</section>
+        </main>
+    </div>
+
+
+
+    <div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Edit Event</h2>
+        <form id="editEventForm" class="modern-form">
+            <input type="hidden" id="editEventId">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="editTitle" required>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="editDate" required>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="editLocation" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="editDesc" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+
+<section class="data-section">
+    <h2>Existing Events</h2>
+    <table id="eventTable">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="admin-event-list"></tbody>
+    </table>
+</section>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
